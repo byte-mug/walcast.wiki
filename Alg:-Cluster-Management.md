@@ -21,11 +21,17 @@ A node is always in one of three states:
 * MASTER: Node has at least one slave.
 * SLAVE: Node has a master.
 
-Hashicorp's Memberlist notifies the application whether a node has joined or a cluster has merged. If a node notices that another node joined, it will take action depending on the following aspects:
+Hashicorp's Memberlist notifies the application whether a node has joined or left.
+If a node notices that another node joined, it will take action depending on the following aspects:
 1. In which state is the current node
 2. What is the startup timestamp of the joined node
 
 If the newly joined node is older than the current:
 * An `ALONE` node will try to hook itself up to the newly joined node.
 * A `MASTER` node will try to migrate it's slaves to the new node.
-* A `SLAVE` ignores it.
+* A `SLAVE` node will ignore it.
+
+If a node notices that another node left (or died):
+* An `ALONE` node will ignore it.
+* A `MASTER` node will check whether one of it's slaves died.
+* A `SLAVE` node will check whether it's master died.
