@@ -35,3 +35,5 @@ If a node notices that another node left (or died):
 * An `ALONE` node will ignore it.
 * A `MASTER` node will check whether one of it's slaves died.
 * A `SLAVE` node will check whether it's master died.
+
+If a node becomes `ALONE` after it was a `MASTER` or a `SLAVE`, the node will try to join the oldest remaining node in the Memberlist managed by the Gossip-based Membership protocol, that is actually reachable.
