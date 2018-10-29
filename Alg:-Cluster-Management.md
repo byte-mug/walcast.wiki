@@ -36,4 +36,18 @@ If a node notices that another node left (or died):
 * A `MASTER` node will check whether one of it's slaves died.
 * A `SLAVE` node will check whether it's master died.
 
-If a node becomes `ALONE` after it was a `MASTER` or a `SLAVE`, the node will try to join the oldest remaining node in the Memberlist managed by the Gossip-based Membership protocol, that is actually reachable.
+If a node becomes `ALONE` after it was a `MASTER` or a `SLAVE`, the node will try to join the oldest of the remaining node (excluding itself and nodes older than itself) in the Memberlist managed by the Gossip-based Membership protocol, that is actually reachable.
+
+### Migration of slaves
+
+If a `MASTER` migrates it's slaves to another node, depending on it's state the following happens:
+* If the target is `ALONE` the slaves are just assigned and the target becomes the new master. The target must merge its local data into the cluster.
+* If the target is `MASTER` the slaves must merge into the new cluster, together with a data merge.
+* If the target is a `SLAVE` the request is redirected to it's respective master.
+
+### Hooking up alone nodes
+
+If an `ALONE` node hooks itself up to another node, depending on it's state the following happens:
+* If the target is `ALONE`, the target becomes the `MASTER` and the hooking node becomes it's `SLAVE`.
+* If the target is `MASTER`, the hooking node becomes it's `SLAVE`.
+* If the target is `SLAVE` the request is redirected to it's respective master.
