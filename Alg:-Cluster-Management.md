@@ -13,3 +13,19 @@ The meta-data for each node needs to contain a start-up timestamp to determine i
   "startup": <<Startup Timestamp>>
 }
 ```
+
+# Algorithm
+
+A node is always in one of three states:
+* ALONE: Node has neighter a master, nor a slave
+* MASTER: Node has at least one slave.
+* SLAVE: Node has a master.
+
+Hashicorp's Memberlist notifies the application whether a node has joined or a cluster has merged. If a node notices that another node joined, it will take action depending on the following aspects:
+1. In which state is the current node
+2. What is the startup timestamp of the joined node
+
+If the newly joined node is older than the current:
+* An `ALONE` node will try to hook itself up to the newly joined node.
+* A `MASTER` node will try to migrate it's slaves to the new node.
+* A `SLAVE` ignores it.
