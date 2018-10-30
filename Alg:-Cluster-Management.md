@@ -28,7 +28,7 @@ If a node notices that another node joined, it will take action depending on the
 
 If the newly joined node is older than the current:
 * An `ALONE` node will try to hook itself up to the newly joined node.
-* A `MASTER` node will try to migrate it's slaves to the new node.
+* A `MASTER` node will ~~try to migrate it's slaves to the new node.~~ ignore it.
 * A `SLAVE` node will ignore it.
 
 If a node notices that another node left (or died):
@@ -38,12 +38,12 @@ If a node notices that another node left (or died):
 
 If a node becomes `ALONE` after it was a `MASTER` or a `SLAVE`, the node will try to join the oldest of the remaining node (excluding itself and nodes older than itself) in the Memberlist managed by the Gossip-based Membership protocol, that is actually reachable.
 
-### Migration of slaves
+### ~~Migration of slaves~~
 
-If a `MASTER` migrates it's slaves to another node, depending on it's state the following happens:
-* If the target is `ALONE` the slaves are just assigned and the target becomes the new master. The target must merge its local data into the cluster.
-* If the target is `MASTER` the slaves must merge into the new cluster, together with a data merge.
-* If the target is a `SLAVE` the request is redirected to it's respective master.
+~~If a `MASTER` migrates it's slaves to another node, depending on it's state the following happens:~~
+* ~~If the target is `ALONE` the slaves are just assigned and the target becomes the new master. The target must merge its local data into the cluster.~~
+* ~~If the target is `MASTER` the slaves must merge into the new cluster, together with a data merge.~~
+* ~~If the target is a `SLAVE` the request is redirected to it's respective master.~~
 
 ### Hooking up alone nodes
 
